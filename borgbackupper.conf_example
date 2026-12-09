@@ -1,0 +1,43 @@
+# Dry run. No actual backup
+simulate=0 # 0|1
+# Previously configured encrypted repo for this host
+repo='ssh://user@uuser.your-storagebox.de:23/./repo'
+# Encryption password for repo
+encpass='verySecurePass!'
+# SSH key location
+sshkey='/root/.ssh/ssh_backups'
+
+# Define backup sources
+src=(
+ '/home'
+ '/etc'
+ '/var/www/'
+)
+
+# Define excludes (borg syntax)
+exc=(
+ 'sh:**/temp/**'
+ 'home/*/test/'
+ 'home/*/tmp/'
+)
+
+# Backup mariadb DB-s
+mariadb=1 # (0|1)
+
+# list of DB-s to ignore separated by "|"
+m_ignore_db="information_schema|performance_schema"
+
+# Backup postgresql DB-s
+postgresql=1 # (0|1)
+
+# list of DB-s to ignore separated by "|"
+p_ignore_db=""
+
+# Backup LDAP (slapd)
+ldap=0 # (0|1)
+
+# Retention (comment out if not needed)
+daily=7
+weekly=4
+monthly=12
+#yearly=2
